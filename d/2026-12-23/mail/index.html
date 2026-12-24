@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데일리 TOP5</title>
+</head>
+<body>
+<script>
+fetch("../" + location.search, { cache: "no-cache" }).then(function (r) {
+  if (!r.ok) throw new Error(r.status);
+  return r.text();
+}).then(function (html) {
+  document.open(); document.write(html); document.close();
+}).catch(function () {
+  document.body.textContent = "페이지를 불러오지 못했어요. 새로고침해 주세요.";
+});
+</script>
+</body>
+</html>
